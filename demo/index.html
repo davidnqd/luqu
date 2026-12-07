@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>luqu demo</title>
+    <style>
+      body {
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        margin: 0 auto;
+        max-width: 72rem;
+        padding: 1rem;
+        color: #1a1a1a;
+      }
+      .query {
+        margin-bottom: 0.5rem;
+      }
+      .toolbar {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+      .views {
+        display: flex;
+      }
+      .view {
+        border: 1px solid #999;
+        background: #fff;
+        padding: 0.3rem 0.6rem;
+        line-height: 1;
+        font-size: 1.2rem;
+      }
+      .view + .view {
+        border-left: 0;
+      }
+      .view[aria-pressed="true"] {
+        background: #1a1a1a;
+        color: #fff;
+        border-color: #1a1a1a;
+      }
+      .results.grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+        gap: 0.6rem;
+      }
+      .results.grid li {
+        border: 1px solid #ddd;
+        border-radius: 0.4rem;
+        padding: 0.6rem;
+      }
+      .results.grid li.heading {
+        grid-column: 1 / -1;
+        border: 0;
+        padding: 0.4rem 0;
+        font-weight: 600;
+      }
+      .results li.heading {
+        border-top: 0;
+        padding: 0.6rem 0 0.2rem;
+        font-weight: 600;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 20rem 1fr;
+        gap: 1.5rem;
+        align-items: start;
+      }
+      .filters {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        position: sticky;
+        top: 1rem;
+      }
+      .controls {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .control {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .control input {
+        font: inherit;
+        padding: 0.2rem;
+        width: 8.5rem;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .field select {
+        flex: 1;
+      }
+      .saved {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+      .saved select,
+      .saved input {
+        flex: 1 1 100%;
+      }
+      @media (max-width: 45rem) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .filters {
+          position: static;
+        }
+      }
+      h1 {
+        font-size: 1.4rem;
+      }
+      .tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin: 1rem 0;
+      }
+      .tab {
+        border: 1px solid #999;
+        background: #eee;
+        border-radius: 0.5rem;
+        padding: 0.4rem 1rem;
+        cursor: pointer;
+      }
+      .tab.on {
+        background: #1a1a1a;
+        color: #fff;
+        border-color: #1a1a1a;
+      }
+      #q {
+        width: 100%;
+        box-sizing: border-box;
+        font: inherit;
+        padding: 0.5rem;
+      }
+      .ac {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border: 1px solid #999;
+      }
+      .ac li {
+        padding: 0.3rem 0.5rem;
+        cursor: pointer;
+      }
+      .ac li:hover {
+        background: #eee;
+      }
+      .hint {
+        color: #a33;
+        margin: 0.3rem 0;
+      }
+      .sliders {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .slider {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .slider input[type="range"] {
+        flex: 1;
+      }
+      .count {
+        margin: 0 0 0.5rem;
+        font-weight: 600;
+        display: inline-block;
+      }
+      .timing {
+        color: #666;
+        font-weight: 400;
+        margin-left: 0.5rem;
+      }
+      .results {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .results li {
+        border-top: 1px solid #ddd;
+        padding: 0.4rem 0;
+      }
+      select,
+      input[type="text"] {
+        font: inherit;
+        padding: 0.3rem;
+      }
+      button {
+        font: inherit;
+        padding: 0.3rem 0.8rem;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>luqu: one query, every control a view of it</h1>
+    <p>Two categories with fields that have nothing to do with each other. The query below is the whole filter.</p>
+    <div id="app"></div>
+    <script src="bundle.js"></script>
+  </body>
+</html>

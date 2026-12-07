@@ -1,0 +1,5 @@
+# Generated and machine-managed files are not formatted.
+demo/bundle.js
+package-lock.json
+types/
+site/

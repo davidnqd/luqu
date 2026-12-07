@@ -1,0 +1,21 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # The oldest Node sqlite-reporter (the test reporter) supports.
+          node-version: "24.15"
+          cache: npm
+      - run: npm ci
+      # Before verify, whose precheck formats the code and would hide an unformatted commit.
+      - run: npx prettier --check .
+      - run: npm run verify
+      - run: npm pack --dry-run

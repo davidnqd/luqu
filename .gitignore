@@ -1,0 +1,7 @@
+node_modules/
+.claude/
+dist/
+/types/
+site/
+demo/bundle.js
+.DS_Store

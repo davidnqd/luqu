@@ -1,0 +1,71 @@
+{
+  "name": "luqu",
+  "version": "0.1.0",
+  "description": "A human-friendly, Lucene-style filtering library built on liqe.",
+  "keywords": [
+    "lucene",
+    "query",
+    "filter",
+    "search",
+    "liqe",
+    "faceted"
+  ],
+  "homepage": "https://davidnqd.github.io/luqu/",
+  "bugs": {
+    "url": "https://github.com/davidnqd/luqu/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidnqd/luqu.git"
+  },
+  "license": "MIT",
+  "author": "David Duong (https://github.com/davidnqd)",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24"
+  },
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "types",
+    "LICENSE",
+    "LICENSES"
+  ],
+  "scripts": {
+    "precheck": "prettier --write --log-level silent .",
+    "check": "npm run -s lint && node --test --test-reporter=sqlite-reporter 'test/*.test.js' && tsc && tsc -p test/types",
+    "test": "node --test --test-reporter=sqlite-reporter 'test/*.test.js'",
+    "demo": "node demo/build.mjs",
+    "types": "tsc",
+    "lint": "eslint --quiet --format compact .",
+    "format": "prettier --write --log-level silent .",
+    "verify": "npm run -s check && npm run demo",
+    "prepare": "npm run types",
+    "prepublishOnly": "prettier --check . && npm run verify"
+  },
+  "dependencies": {
+    "@date-fns/utc": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "liqe": "3.8.10",
+    "match-sorter": "^8.3.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "esbuild": "^0.27.0",
+    "eslint": "^10.16.0",
+    "eslint-formatter-compact": "^9.0.1",
+    "globals": "^17.15.0",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.2",
+    "sqlite-reporter": "^0.0.1",
+    "typescript": "^7.0.2"
+  }
+}
