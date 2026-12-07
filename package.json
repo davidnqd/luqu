@@ -10,13 +10,13 @@
     "liqe",
     "faceted"
   ],
-  "homepage": "https://davidnqd.github.io/luqu/",
+  "homepage": "https://davidnqd.github.io/query-facets/",
   "bugs": {
-    "url": "https://github.com/davidnqd/luqu/issues"
+    "url": "https://github.com/davidnqd/query-facets/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/davidnqd/luqu.git"
+    "url": "git+https://github.com/davidnqd/query-facets.git"
   },
   "license": "MIT",
   "author": "David Duong (https://github.com/davidnqd)",

@@ -129,7 +129,7 @@ Categories are named queries (`category:games`, or a parent plus `free_storage_g
 
 ## Demo
 
-The live demo is at [davidnqd.github.io/luqu](https://davidnqd.github.io/luqu/).
+The live demo is at [davidnqd.github.io/query-facets](https://davidnqd.github.io/query-facets/).
 
 The demo has two categories with unrelated fields (games and books) and shows every control writing the one query.
 
