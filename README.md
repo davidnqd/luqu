@@ -1,30 +1,24 @@
-# luqu
+# query-facets
 
-luqu is a human-friendly, Lucene-style filtering library built on [liqe](https://github.com/gajus/liqe).
+query-facets is a human-friendly, Lucene-style filtering library built on [liqe](https://github.com/gajus/liqe).
 
-One query string, `q`, holds the whole filter. Readers can type it loosely or set it with controls (autocomplete, sliders, date pickers), and every control reads and writes that same string, including the sort, which rides in `q` as a `sort:` term. luqu takes `q` as a string and knows nothing about URLs, so a site keeps it wherever it likes. There is no schema to declare: luqu discovers the fields, their types and their values from the entries.
+One query string, `q`, holds the whole filter. Readers can type it loosely or set it with facets, controls such as autocomplete, sliders and date pickers, and every control reads and writes that same string, including the sort, which rides in `q` as a `sort:` term. query-facets takes `q` as a string and knows nothing about URLs, so a site keeps it wherever it likes. There is no schema to declare: query-facets discovers the fields, their types and their values from the entries.
 
 ## Install
 
-luqu is not on npm yet. Depend on a local checkout:
-
-```json
-{
-  "dependencies": {
-    "luqu": "file:../luqu"
-  }
-}
+```sh
+npm install query-facets
 ```
 
 It needs Node 24 or later. In the browser, the floor is Chrome and Edge 136, Firefox 134 and Safari 18.2, set by `RegExp.escape` (used for wildcard queries).
 
 ## Use from a CDN
 
-luqu's source imports its dependencies by package name, so load jsDelivr's bundled ESM build (`/+esm`), not the files under `src/`:
+query-facets' source imports its dependencies by package name, so load jsDelivr's bundled ESM build (`/+esm`), not the files under `src/`:
 
 ```html
 <script type="module">
-  import { compile, comparator } from "https://cdn.jsdelivr.net/npm/luqu@0.1.0/+esm";
+  import { compile, comparator } from "https://cdn.jsdelivr.net/npm/query-facets@0.1.0/+esm";
 
   const compiled = compile("genre:indie sort:hypes-desc");
   const shown = compiled.filter(games).sort(comparator(compiled.sort.field, compiled.sort.direction));
@@ -34,7 +28,7 @@ luqu's source imports its dependencies by package name, so load jsDelivr's bundl
 ## Example
 
 ```js
-import { compile, comparator } from "luqu";
+import { compile, comparator } from "query-facets";
 
 const games = [
   { title: "Star Fortress", genre: "Strategy", hypes: 4, released: "2027-01-15", free: false },
@@ -53,7 +47,7 @@ Entries are read as unchanging. The text bare words search is cached per entry o
 
 ## The query
 
-The syntax is liqe's, which follows Lucene: `field:value`, `AND`, `OR`, `NOT` (upper case) or `-`, parentheses, quotes, comparisons (`hypes:>=1`), ranges (`hypes:[5 TO 20]`), `*` and `?` wildcards, and `/regex/`. luqu changes what a query means in a few places so it matches what a reader expects:
+The syntax is liqe's, which follows Lucene: `field:value`, `AND`, `OR`, `NOT` (upper case) or `-`, parentheses, quotes, comparisons (`hypes:>=1`), ranges (`hypes:[5 TO 20]`), `*` and `?` wildcards, and `/regex/`. query-facets changes what a query means in a few places so it matches what a reader expects:
 
 - **Exact values in any case.** `genre:indie` matches `Indie`, but not `Indie RPG`. liqe on its own matches substrings, and quoted values case-sensitively.
 - **Bare words are full-text search.** A word with no field must start a word of the entry's text, ignoring case and accents. A hyphenated word is one word (`sci-fi`, `co-op`), and other punctuation separates words.
@@ -61,7 +55,7 @@ The syntax is liqe's, which follows Lucene: `field:value`, `AND`, `OR`, `NOT` (u
 - **Aliases.** `compile(q, { aliases: { "sci-fi": "science fiction" } })` lets a short word stand for a longer value.
 - **Missing fields.** A term on a field an entry doesn't have is false, so its `NOT` is true. An empty value means unknown, never "no".
 - **Casual forms.** `!` works as `NOT`, a comparison can drop the colon (`hypes>1`, `hypes>=1`), `genre=Indie` is an exact match, and a relative date can start with `+` (`+60d`).
-- **Half-typed queries.** While a reader is typing `genre:indie AND (`, results stay live: luqu repairs a trailing operator, an unclosed parenthesis or an unclosed quote, evaluates the repaired copy, and returns a `hint` (`{ message, at }`) saying what is unfinished.
+- **Half-typed queries.** While a reader is typing `genre:indie AND (`, results stay live: query-facets repairs a trailing operator, an unclosed parenthesis or an unclosed quote, evaluates the repaired copy, and returns a `hint` (`{ message, at }`) saying what is unfinished.
 - **The sort.** `sort:<field>` sorts ascending and `sort:<field>-desc` descending; `sort:<field>-asc` is accepted too. `sort` is a reserved field name, and a `sort:` term is never a filter: the query is evaluated as if it weren't there. It counts only where the whole query requires it (ANDed at the top level); anywhere else it is ignored and the hint says why. With several, the last one wins. A value that names no field (`sort:5`, `sort:hy*`, `sort:>hypes`) gives no sort and a hint; quote a field name with spaces (`sort:"release date-desc"`).
 
 `compile` options: `aliases`, `today` (`YYYY-MM-DD`, the reader's local date by default) and `textOf` (an entry's text for bare words; every string value by default).
@@ -88,7 +82,7 @@ Every control owns one or two terms in `q` and nothing else. It reads its value 
 A control owns a term only when the whole query requires it: the term is ANDed at the top level, never inside an `OR` or a `NOT`. A term on the same field anywhere else belongs to the reader and is left alone.
 
 ```js
-import { setTerm, termValue } from "luqu";
+import { setTerm, termValue } from "query-facets";
 
 const minHypes = { field: "hypes", operator: ">=" };
 let q = "genre:indie";

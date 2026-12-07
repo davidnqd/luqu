@@ -1,4 +1,4 @@
-// liqe's parse tree. luqu's rewrite and sliders depend on its shape, which is why liqe stays pinned;
+// liqe's parse tree. query-facets' rewrite and sliders depend on its shape, which is why liqe stays pinned;
 // this walk is the one place that knows how its nodes nest.
 
 /**

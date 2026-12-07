@@ -141,7 +141,7 @@ test("a number with : is an exact value, not a substring", () => {
 });
 
 test("comparison of text is bytewise, which liqe refuses to do on its own", () => {
-  // liqe throws "Expected a number." on a text comparison; luqu compares as text.
+  // liqe throws "Expected a number." on a text comparison; query-facets compares as text.
   const rows = [{ s: "apple" }, { s: "banana" }];
   assert.deepEqual(
     compile("s:>=b")

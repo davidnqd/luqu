@@ -56,7 +56,7 @@ const MAX_EXAMPLES = 3;
 
 /**
  * A field with no type that `dominance` of its values share. A consumer may refuse to build on one;
- * luqu only reports.
+ * query-facets only reports.
  *
  * @typedef {object} MixedField
  * @property {string} name - the property's own name.

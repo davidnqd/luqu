@@ -1,5 +1,5 @@
 // The demo's two categories, with fields that have nothing to do with each other, to show that
-// luqu needs no universal schema: each category's fields, values and sliders are its own. Sliders
+// query-facets needs no universal schema: each category's fields, values and sliders are its own. Sliders
 // and sorts are labelled with their property's name, as the query and the results write it.
 
 export const CATEGORIES = [

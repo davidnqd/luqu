@@ -37,7 +37,7 @@ export function startDemo(win) {
   if (!root) return null;
 
   const categories = createCategories(CATEGORIES);
-  const saved = createSavedFilters(win, { key: "luqu:demo" });
+  const saved = createSavedFilters(win, { key: "query-facets:demo" });
   const bySlug = new Map(CATEGORIES.map((category) => [category.slug, category]));
 
   // Fields are discovered per category, from its own entries: no schema, the entries are the source.
@@ -51,7 +51,7 @@ export function startDemo(win) {
 
   let slug = CATEGORIES[0].slug;
   // The page keeps q in its URL; the sort rides in q as a `sort:` term, and an old ?sort= link is
-  // ignored. luqu itself only takes the one string.
+  // ignored. query-facets itself only takes the one string.
   const params = new URLSearchParams(win.location.search);
   let q = (params.get("q") ?? "").trim();
 

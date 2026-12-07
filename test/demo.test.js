@@ -160,7 +160,7 @@ test("saving a filter stores it and picking it back restores q", () => {
   $("#saved-name").value = "Art";
   $("#save-filter").click();
   assert.equal($("#saved-note").textContent, "Saved “Art”.");
-  assert.equal(JSON.parse(win.localStorage.getItem("luqu:demo")).filters[0].q, "genre:Art");
+  assert.equal(JSON.parse(win.localStorage.getItem("query-facets:demo")).filters[0].q, "genre:Art");
   type(win, $("#q"), "genre:Indie");
   const select = $("#saved-select");
   select.value = "Art";
@@ -180,7 +180,7 @@ test("the sort select and a saved filter round-trip through q", () => {
   $("#sort").dispatchEvent(new win.Event("change", { bubbles: true }));
   $("#saved-name").value = "By release";
   $("#save-filter").click();
-  assert.equal(JSON.parse(win.localStorage.getItem("luqu:demo")).filters[0].q, "sort:released");
+  assert.equal(JSON.parse(win.localStorage.getItem("query-facets:demo")).filters[0].q, "sort:released");
   $("#q").value = "";
   $("#q").dispatchEvent(new win.Event("input", { bubbles: true }));
   const select = $("#saved-select");

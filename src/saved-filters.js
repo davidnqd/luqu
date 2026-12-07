@@ -72,16 +72,16 @@ const valid = (entry) =>
   entry && typeof entry.name === "string" && cleanName(entry.name) === entry.name && entry.name !== "" && typeof entry.q === "string" && entry.q.length <= MAX_QUERY;
 
 /**
- * Saved filters in `win`'s localStorage, under `key` (default "luqu:filters"), at most `max`.
+ * Saved filters in `win`'s localStorage, under `key` (default "query-facets:filters"), at most `max`.
  * Everything read back is checked: the storage can be empty, full, switched off or hold anything.
  *
  * @param {any} win - the window whose localStorage holds the filters.
  * @param {object} [options] - storage options.
- * @param {string} [options.key="luqu:filters"] - the localStorage key.
+ * @param {string} [options.key="query-facets:filters"] - the localStorage key.
  * @param {number} [options.max] - at most this many filters.
  * @returns {SavedFilters} read, save and remove.
  */
-export function createSavedFilters(win, { key = "luqu:filters", max = MAX_SAVED } = {}) {
+export function createSavedFilters(win, { key = "query-facets:filters", max = MAX_SAVED } = {}) {
   let storage = null;
   try {
     storage = win.localStorage;

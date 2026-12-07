@@ -1,6 +1,6 @@
-// Type smoke test: import luqu as a site would and call the exports, checked by `tsc --noEmit`.
+// Type smoke test: import query-facets as a site would and call the exports, checked by `tsc --noEmit`.
 // It is never run; it only proves the emitted declarations are usable.
-import { compile, discoverFields, controlsFor, setTerm, monthOf, createSavedFilters } from "luqu";
+import { compile, discoverFields, controlsFor, setTerm, monthOf, createSavedFilters } from "query-facets";
 
 const entries = [
   { title: "Dune", hypes: 120, released: "2027-03-31", genre: "Sci-Fi" },

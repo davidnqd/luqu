@@ -6,7 +6,7 @@
     "target": "es2024",
     "lib": ["es2024", "es2025"],
     "paths": {
-      "luqu": ["../../types/index.d.ts"]
+      "query-facets": ["../../types/index.d.ts"]
     },
     "skipLibCheck": true
   },

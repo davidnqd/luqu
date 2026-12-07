@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import * as luqu from "../src/index.js";
+import * as queryFacets from "../src/index.js";
 
 test("the public surface is what a site needs, and no more", () => {
   const expected = [
@@ -19,7 +19,7 @@ test("the public surface is what a site needs, and no more", () => {
     "termValue",
   ];
 
-  const actual = Object.keys(luqu).sort();
+  const actual = Object.keys(queryFacets).sort();
 
   assert.deepEqual(actual, expected);
 });

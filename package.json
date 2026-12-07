@@ -1,5 +1,5 @@
 {
-  "name": "luqu",
+  "name": "query-facets",
   "version": "0.1.0",
   "description": "A human-friendly, Lucene-style filtering library built on liqe.",
   "keywords": [

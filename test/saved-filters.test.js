@@ -47,7 +47,7 @@ test("remove takes a filter out", () => {
 
 test("an older entry that stored a sort loses it", () => {
   const w = win();
-  w.localStorage.setItem("luqu:filters", JSON.stringify({ v: 1, filters: [{ name: "old", q: "genre:Indie", sort: "hypes-desc" }] }));
+  w.localStorage.setItem("query-facets:filters", JSON.stringify({ v: 1, filters: [{ name: "old", q: "genre:Indie", sort: "hypes-desc" }] }));
   assert.deepEqual(createSavedFilters(w).read(), [{ name: "old", q: "genre:Indie" }]);
 });
 
@@ -67,8 +67,8 @@ test("storage that is off, full or junk degrades to nothing", () => {
   assert.deepEqual(saved.save("a", { q: "x" }), { ok: false, error: "The browser would not store it." });
 
   const w = win();
-  w.localStorage.setItem("luqu:filters", "{not json");
+  w.localStorage.setItem("query-facets:filters", "{not json");
   assert.deepEqual(createSavedFilters(w).read(), []);
-  w.localStorage.setItem("luqu:filters", JSON.stringify({ v: 1, filters: [{ name: "ok", q: "a" }, { junk: true }, { name: "ok", q: "b" }] }));
+  w.localStorage.setItem("query-facets:filters", JSON.stringify({ v: 1, filters: [{ name: "ok", q: "a" }, { junk: true }, { name: "ok", q: "b" }] }));
   assert.deepEqual(createSavedFilters(w).read(), [{ name: "ok", q: "a" }]);
 });
